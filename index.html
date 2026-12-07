@@ -2,53 +2,158 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Viralova — AI Video Clipping</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Viralova - AI Video Clipping</title>
 <style>
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial;color:#fff;background:radial-gradient(circle at 20% 10%,#7136d9,transparent 30%),radial-gradient(circle at 90% 10%,#1674e8,transparent 28%),radial-gradient(circle at 50% 100%,#db2777,transparent 28%),#070716;min-height:100vh}
+nav{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;background:#080817cc;backdrop-filter:blur(12px);position:sticky;top:0;z-index:5}
+.logo{font-size:27px;font-weight:900;background:linear-gradient(90deg,#c084fc,#60a5fa,#f472b6);-webkit-background-clip:text;color:transparent}
+button{border:0;color:white;cursor:pointer;border-radius:12px;font-weight:bold}
+.navbtn{background:#17172d;border:1px solid #8b5cf6;padding:10px 18px}
+.hero{text-align:center;padding:70px 20px 35px}
+.badge{display:inline-block;padding:8px 15px;border:1px solid #8b5cf6;border-radius:30px;color:#c4b5fd;margin-bottom:20px}
+h1{font-size:clamp(42px,9vw,78px);line-height:1.02;margin-bottom:20px}
+.grad{background:linear-gradient(90deg,#c084fc,#60a5fa,#f472b6);-webkit-background-clip:text;color:transparent}
+.hero p{max-width:650px;margin:auto;color:#c5c5d8;font-size:18px;line-height:1.6}
+.tool{max-width:850px;margin:30px auto 70px;padding:24px;background:#101027d9;border:1px solid #ffffff20;border-radius:24px}
+.tabs{display:flex;gap:10px;margin-bottom:18px}
+.tab{flex:1;padding:13px;background:#19192f;color:#aaa}
+.active{background:linear-gradient(90deg,#7c3aed,#2563eb);color:white}
+.row{display:flex;gap:10px}
+input{flex:1;padding:16px;border-radius:12px;border:1px solid #41415b;background:#08081a;color:white;outline:0}
+.main{padding:16px 22px;background:linear-gradient(90deg,#7c3aed,#2563eb)}
+.note{display:flex;justify-content:space-between;color:#888;font-size:13px;margin-top:12px}
+.upload{display:none;text-align:center;padding:35px;border:2px dashed #555577;border-radius:15px;color:#aaa}
+.result{display:none;margin-top:22px;padding:22px;background:#15152e;border-radius:18px}
+.score{font-size:48px;font-weight:900;color:#86efac;margin:5px 0 15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{padding:14px;background:#20203b;border-radius:12px}
+.card small{color:#888}.card b{display:block;margin-top:5px}
+.download{width:100%;margin-top:16px;padding:14px;background:linear-gradient(90deg,#7c3aed,#db2777)}
+section{padding:50px 6%}
+.title{text-align:center;font-size:38px;margin-bottom:35px}
+.pricing{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;max-width:1250px;margin:auto}
+.plan{padding:22px 17px;background:#101027e8;border:1px solid #ffffff15;border-radius:18px}
+.plan.hot{border-color:#a855f7}
+.plan h3{font-size:21px}.price{font-size:30px;font-weight:bold;margin:13px 0}
+.plan ul{list-style:none;color:#bbb;font-size:14px;line-height:1.9}
+.plan li:before{content:"✓ ";color:#a78bfa}
+.plan button{width:100%;padding:11px;background:#1b1b35;border:1px solid #555;margin-top:15px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:950px;margin:auto}
+.feature{padding:24px;background:#101027e8;border:1px solid #ffffff15;border-radius:18px}
+.feature div{font-size:30px;margin-bottom:10px}.feature p{color:#999;margin-top:8px;line-height:1.5}
+footer{text-align:center;padding:30px;color:#777;border-top:1px solid #ffffff12}
+@media(max-width:900px){.pricing{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.row,.note{flex-direction:column}.grid,.features,.pricing{grid-template-columns:1fr}h1{font-size:48px}.hero{padding-top:50px}}
+</style>
+</head>
+<body>
 
-body{
-  font-family:Arial,Helvetica,sans-serif;
-  color:#fff;
-  min-height:100vh;
-  background:
-    radial-gradient(circle at 15% 20%,#6d28d9 0,transparent 28%),
-    radial-gradient(circle at 85% 10%,#2563eb 0,transparent 25%),
-    radial-gradient(circle at 50% 90%,#db2777 0,transparent 25%),
-    #070716;
-  overflow-x:hidden;
-}
+<nav>
+<div class="logo">VIRALOVA</div>
+<button class="navbtn" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Pricing</button>
+</nav>
 
-body:before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  opacity:.13;
-  background-image:
-    linear-gradient(45deg,transparent 48%,#fff 49%,transparent 50%),
-    linear-gradient(-45deg,transparent 48%,#fff 49%,transparent 50%);
-  background-size:90px 90px;
-}
+<header class="hero">
+<div class="badge">✦ AI POWERED VIDEO CLIPPING</div>
+<h1>Turn Long Videos<br>Into <span class="grad">Viral Clips</span></h1>
+<p>Paste a video link or upload your video. Discover the best moments, create captions and prepare content for social media.</p>
+</header>
 
-nav{
-  position:sticky;
-  top:0;
-  z-index:10;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:18px 7%;
-  background:rgba(5,5,20,.78);
-  backdrop-filter:blur(15px);
-  border-bottom:1px solid rgba(255,255,255,.1);
-}
+<div class="tool">
 
-.logo{
-  font-size:26px;
-  font-weight:
+<div class="tabs">
+<button class="tab active" onclick="linkMode()">🔗 Video Link</button>
+<button class="tab" onclick="uploadMode()">📁 Upload Video</button>
+</div>
+
+<div id="links">
+<div class="row">
+<input id="url" placeholder="Paste YouTube or video link...">
+<button class="main" onclick="makeClip()">✨ Create Clips</button>
+</div>
+<div class="note"><span>Free: up to 30 min source video</span><span>Output up to 60 sec</span></div>
+</div>
+
+<div id="uploads" class="upload" onclick="document.getElementById('file').click()">
+📁 Tap to select your video<br><br>
+<span id="fname">MP4, MOV and other video files</span>
+<input id="file" type="file" accept="video/*" hidden onchange="filePick()">
+</div>
+
+<div id="result" class="result">
+<div>🔥 Viral Potential Score</div>
+<div class="score">99%</div>
+<div class="grid">
+<div class="card"><small>Suggested Title</small><b>The Moment Everyone Is Talking About 🔥</b></div>
+<div class="card"><small>Best Platform</small><b>YouTube Shorts + Instagram Reels</b></div>
+<div class="card"><small>Caption</small><b>This moment was absolutely insane! 😱🔥</b></div>
+<div class="card"><small>Hashtags</small><b>#viral #shorts #reels #trending</b></div>
+</div>
+<button class="download" onclick="alert('Real AI processing will be connected in the backend step.')">⬇ Download 1080p Clip</button>
+</div>
+</div>
+
+<section id="pricing">
+<h2 class="title">Choose Your Plan</h2>
+<div class="pricing">
+
+<div class="plan">
+<h3>Free</h3><div class="price">$0</div>
+<ul><li>30 min source video</li><li>AI clipping</li><li>Auto captions</li><li>1080p</li><li>Daily usage</li></ul>
+<button>Start Free</button>
+</div>
+
+<div class="plan hot">
+<h3>Pro</h3><div class="price">$5<small>/month</small></div>
+<ul><li>1 hour source video</li><li>AI clipping</li><li>Captions</li><li>1080p</li><li>3 videos/day</li></ul>
+<button>Choose Pro</button>
+</div>
+
+<div class="plan">
+<h3>Live</h3><div class="price">$10<small>/month</small></div>
+<ul><li>Live clipping</li><li>AI captions</li><li>1080p</li><li>1 live video/day</li><li>AI highlights</li></ul>
+<button>Choose Live</button>
+</div>
+
+<div class="plan">
+<h3>Live Pro</h3><div class="price">$15<small>/month</small></div>
+<ul><li>Live clipping</li><li>1080p</li><li>3 downloads/day</li><li>Captions</li><li>AI highlights</li></ul>
+<button>Choose Live Pro</button>
+</div>
+
+<div class="plan">
+<h3>Yearly</h3><div class="price">$50<small>/year</small></div>
+<ul><li>All features</li><li>AI clipping</li><li>Live clipping</li><li>1080p</li><li>Captions + AI tools</li></ul>
+<button>Choose Yearly</button>
+</div>
+
+</div>
+</section>
+
+<section>
+<h2 class="title">Why Viralova?</h2>
+<div class="features">
+<div class="feature"><div>🤖</div><h3>AI Clipping</h3><p>Find interesting moments from long videos.</p></div>
+<div class="feature"><div>💬</div><h3>Auto Captions</h3><p>Create social-ready captions automatically.</p></div>
+<div class="feature"><div>🔥</div><h3>Viral Potential</h3><p>Get content suggestions for your clips.</p></div>
+</div>
+</section>
+
+<footer>© 2026 Viralova — AI Video Clipping Platform</footer>
+
+<script>
+function linkMode(){links.style.display='block';uploads.style.display='none'}
+function uploadMode(){links.style.display='none';uploads.style.display='block'}
+function makeClip(){
+if(!url.value.trim()){alert('Please paste a video link first.');return}
+result.style.display='block';result.scrollIntoView({behavior:'smooth'})
+}
+function filePick(){
+if(file.files[0]){fname.textContent=file.files[0].name;result.style.display='block';result.scrollIntoView({behavior:'smooth'})}
+}
+</script>
+
+</body>
+  </html>
